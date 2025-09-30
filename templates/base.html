@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to My Blog</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f9f9f9; }
+        .container { max-width: 600px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px #ccc; }
+        h1 { color: #333; }
+        p { color: #555; }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: right;">
+            {% if request.endpoint != 'register' and request.endpoint != 'login' %}
+                {% if 'user_id' not in  session %}
+                    <a href="{{ url_for('login')}}"> Login </a>
+                {% else %}
+                    <a href="{{ url_for('logout')}}"> Logout </a>
+                {% endif %}
+            {% endif %}
+        </div>
+        <!-- <h1><a href="#"> Welcome to Vinnes Blog Page!</a></h1> -->
+        <main>
+            {% block content%}
+            {% with messages = get_flashed_messages(category_filter=['error']) %}
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="flash-error">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+        {% with messages = get_flashed_messages(category_filter=['success']) %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="flash-error">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+            {% endblock %}
+        </main>
+    </div>
+</body>
+</html>
